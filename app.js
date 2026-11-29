@@ -48,3 +48,14 @@ function route(){var p=location.hash.replace(/^#\/?/,'').split('/');overall();wi
   if(p[0]==='course')course(p[1]);else if(p[0]==='lesson')lesson(p[1],p[2]);else home()}
 window.addEventListener('hashchange',route);route();
 })();
+
+/* real visitor counter (GoatCounter) */
+(function(){
+var GC='https://skilllab-k7f3.goatcounter.com';
+function hit(){try{if(window.goatcounter&&window.goatcounter.count)window.goatcounter.count({path:location.pathname+location.hash.replace(/^#/,'')||'/'})}catch(e){}}
+var tries=0;(function w(){if(window.goatcounter&&window.goatcounter.count){hit()}else if(tries++<40)setTimeout(w,250)})();
+window.addEventListener('hashchange',hit);
+function ar(n){return String(n).replace(/\d/g,function(d){return '٠١٢٣٤٥٦٧٨٩'[d]})}
+function show(){fetch(GC+'/counter/TOTAL.json').then(function(r){return r.ok?r.json():null}).then(function(j){if(!j||!j.count)return;var n=String(j.count).replace(/[^0-9]/g,'');if(!n)return;document.getElementById('vcn').textContent=ar(Number(n).toLocaleString('en-US'));document.getElementById('vc').hidden=false}).catch(function(){})}
+setTimeout(show,1500);setInterval(show,60000);
+})();
