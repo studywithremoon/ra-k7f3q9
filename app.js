@@ -34,14 +34,14 @@ function course(k){var c=COURSES[k];if(!c)return home();
   c.lessons.forEach(function(l,i){h+='<a class="les'+(done(k,i)?' done':'')+'" href="#/lesson/'+k+'/'+i+'"><span class="num">'+(done(k,i)?'✓':ar(i+1))+'</span><span><b>'+l.title+'</b><small>'+l.sub+'</small></span></a>'});
   h+='</div>';app.innerHTML=h}
 function lesson(k,i){var c=COURSES[k];i=+i;var l=c&&c.lessons[i];if(!l)return home();
-  var h='<div class="crumb"><a href="#/">الرئيسية</a> › <a href="#/course/'+k+'">'+c.title+'</a> › الدرس '+ar(i+1)+'</div><h1 class="t">'+ar(i+1)+'. '+l.title+'</h1><div class="aud" id="aud"><div>🎧 اسمع الشرح</div><audio controls preload="metadata" src="aud-'+k+'-'+(i+1)+'.mp3"></audio></div><div class="article">'+l.html;
+  var h='<div class="crumb"><a href="#/">الرئيسية</a> › <a href="#/course/'+k+'">'+c.title+'</a> › الدرس '+ar(i+1)+'</div><div class="lhead" style="--g:'+c.grad+'"><span class="lic">'+c.icon+'</span><div><small>الدرس '+ar(i+1)+' من '+ar(c.lessons.length)+'</small><h1 class="t">'+l.title+'</h1></div></div><div class="aud" id="aud"><div>🎧 اسمع الشرح</div><audio controls preload="metadata" src="aud-'+k+'-'+(i+1)+'.mp3"></audio></div><div class="article">'+l.html;
   if(l.quiz){h+='<h2>اختبر نفسك</h2><div class="quiz" id="quiz"><b>'+l.quiz.q+'</b>';l.quiz.o.forEach(function(o,j){h+='<button class="opt" data-j="'+j+'">'+o+'</button>'});h+='<div id="qres"></div></div>'}
   h+='</div><div class="nav">';
   h+=(i>0?'<a class="btn alt" href="#/lesson/'+k+'/'+(i-1)+'">→ الدرس السابق</a>':'<span></span>');
   h+='<button class="btn ok" id="fin">'+(done(k,i)?'✓ تم الإنجاز (اضغط للإلغاء)':'تم، خلّصت الدرس')+'</button>';
   h+=(i<c.lessons.length-1?'<a class="btn" href="#/lesson/'+k+'/'+(i+1)+'">الدرس التالي ←</a>':'<a class="btn" href="#/course/'+k+'">رجوع للكورس</a>');
   h+='</div>';app.innerHTML=h;
-  var au=document.querySelector('#aud audio');var nm='aud-'+k+'-'+(i+1)+'.mp3',tryK=0;au.onerror=function(){tryK++;if(tryK>40){document.getElementById('aud').style.display='none';return}au.src=tryK+'-'+nm};document.getElementById('fin').onclick=function(){mark(k,i,!done(k,i));overall();lesson(k,i)};
+  var au=document.querySelector('#aud audio');var nm='aud-'+k+'-'+(i+1)+'.mp3',tryK=0;au.onerror=function(){tryK++;if(tryK>150){document.getElementById('aud').style.display='none';return}au.src=tryK+'-'+nm};document.getElementById('fin').onclick=function(){mark(k,i,!done(k,i));overall();lesson(k,i)};
   var q=document.getElementById('quiz');
   if(q)q.querySelectorAll('.opt').forEach(function(b){b.onclick=function(){var j=+b.dataset.j,ok=j===l.quiz.a;q.querySelectorAll('.opt').forEach(function(x){x.classList.remove('right','wrong')});b.classList.add(ok?'right':'wrong');document.getElementById('qres').innerHTML=ok?'<p>✅ إجابة صح! '+(l.quiz.e||'')+'</p>':'<p>🤔 قرّب، جرّب تاني.</p>'}})}
 function route(){var p=location.hash.replace(/^#\/?/,'').split('/');overall();window.scrollTo(0,0);
