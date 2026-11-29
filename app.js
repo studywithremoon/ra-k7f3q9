@@ -71,3 +71,61 @@ function ar(n){return String(n).replace(/\d/g,function(d){return '٠١٢٣٤٥٦
 function show(){fetch(GC+'/counter/TOTAL.json').then(function(r){return r.ok?r.json():null}).then(function(j){if(!j||!j.count)return;var n=String(j.count).replace(/[^0-9]/g,'');if(!n)return;document.getElementById('vcn').textContent=ar(Number(n).toLocaleString('en-US'));document.getElementById('vc').hidden=false}).catch(function(){})}
 setTimeout(show,1500);setInterval(show,60000);
 })();
+
+/* learner features: flip cards, course quiz, notes, search, streak, certificate, videos */
+(function(){
+var app=document.getElementById('app');
+function ar(n){return String(n).replace(/\d/g,function(d){return '٠١٢٣٤٥٦٧٨٩'[d]})}
+function LS(k,d){try{var v=JSON.parse(localStorage.getItem(k));return v==null?d:v}catch(e){return d}}
+function SS(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+function shuf(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t}return a}
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
+function cardsOf(k,i){var l=COURSES[k].lessons[i],d=document.createElement('div');d.innerHTML=l.html;var out=[];
+  [].forEach.call(d.querySelectorAll('table tr'),function(tr){var td=tr.querySelectorAll('td');if(td.length<2)return;var a=td[0].textContent.trim(),b=[].slice.call(td,1).map(function(x){return x.textContent.trim()}).filter(Boolean).join(' · ');if(a.length>=2&&a.length<60&&b&&!/^[\d\s.]+$/.test(a)&&!/^[A-Z]$/.test(a))out.push({f:a,b:b,k:k,i:i})});
+  if(l.quiz)out.push({f:l.quiz.q,b:l.quiz.o[l.quiz.a],k:k,i:i});return out}
+function courseCards(k){var o=[];COURSES[k].lessons.forEach(function(l,i){o=o.concat(cardsOf(k,i))});return o}
+function doneN(k){var s=LS('remoon-academy-v1',{}),n=0;(COURSES[k].lessons||[]).forEach(function(l,i){if(s[k]&&s[k][i])n++});return n}
+function deck(el,cards,key){
+  if(!cards.length){el.innerHTML='<p style="color:var(--mut)">مفيش بطاقات للدرس ده.</p>';return}
+  var idx=0,know=LS('skl-know',{});
+  function draw(){var c=cards[idx],kn=know[key+idx];
+    el.innerHTML='<div class="fc" id="fc"><div class="fci"><div class="ff"><small>السؤال · اضغط للقلب</small><div>'+esc(c.f)+'</div></div><div class="fb"><small>الإجابة</small><div>'+esc(c.b)+'</div></div></div></div><div class="fn"><button class="btn alt" id="fp">→</button><span>'+ar(idx+1)+' / '+ar(cards.length)+(kn?' ✓':'')+'</span><button class="btn alt" id="fx">←</button></div><div class="fk"><button class="btn alt" id="fr">🔁 راجعها تاني</button><button class="btn ok" id="ff2">✓ عرفتها</button></div>';
+    el.querySelector('#fc').onclick=function(){this.classList.toggle('flip')};
+    el.querySelector('#fp').onclick=function(){idx=(idx-1+cards.length)%cards.length;draw()};
+    el.querySelector('#fx').onclick=function(){idx=(idx+1)%cards.length;draw()};
+    el.querySelector('#ff2').onclick=function(){know[key+idx]=1;SS('skl-know',know);idx=(idx+1)%cards.length;draw()};
+    el.querySelector('#fr').onclick=function(){delete know[key+idx];SS('skl-know',know);idx=(idx+1)%cards.length;draw()}}
+  draw()}
+function ytEmbed(v){return '<div class="vid"><iframe loading="lazy" src="https://www.youtube-nocookie.com/embed/'+esc(v.id)+'" title="'+esc(v.t||'فيديو')+'" allow="accelerometer;encrypted-media;picture-in-picture;fullscreen" allowfullscreen></iframe><div class="vt">'+esc(v.t||'')+' <a href="https://www.youtube.com/watch?v='+esc(v.id)+'" target="_blank" rel="noopener">افتح على يوتيوب</a></div></div>'}
+function quizQs(k){var qs=[],cs=courseCards(k);
+  COURSES[k].lessons.forEach(function(l,i){if(l.quiz)qs.push({q:l.quiz.q,o:l.quiz.o,a:l.quiz.a,i:i})});
+  cs=cs.filter(function(c){return /[\u0600-\u06FF]/.test(c.b)&&c.b.length>5});var backs=cs.map(function(c){return c.b});
+  cs.forEach(function(c){if(c.f===(COURSES[k].lessons[c.i].quiz||{}).q)return;var wr=shuf(backs.filter(function(b){return b!==c.b})).slice(0,2);if(wr.length<2)return;var o=shuf([c.b].concat(wr));qs.push({q:'إيه معنى أو استخدام: '+c.f+'؟',o:o,a:o.indexOf(c.b),i:c.i})});
+  return shuf(qs).slice(0,12)}
+function pageQuiz(k){var c=COURSES[k];if(!c)return;var qs=quizQs(k),n=0,score=0,wrong=[];
+  function draw(){if(n>=qs.length){var p=Math.round(score/qs.length*100);app.innerHTML='<div class="crumb"><a href="#/course/'+k+'">'+c.title+'</a> › اختبار</div><div class="res"><div class="big">'+ar(p)+'٪</div><p>'+ar(score)+' من '+ar(qs.length)+' إجابات صح</p><p>'+(p>=80?'ممتاز! 🔥 مستواك عالي.':p>=50?'كويس! راجع الدروس اللي غلطت فيها.':'ولا يهمك، راجع البطاقات وجرب تاني.')+'</p>'+(wrong.length?'<h2>راجع:</h2>'+wrong.map(function(i){return '<a class="btn alt" href="#/lesson/'+k+'/'+i+'">الدرس '+ar(i+1)+'</a> '}).join(''):'')+'<p><button class="btn" id="again">اختبار جديد</button> <a class="btn alt" href="#/cards/'+k+'">🃏 البطاقات</a></p></div>';document.getElementById('again').onclick=function(){pageQuiz(k)};return}
+    var q=qs[n];app.innerHTML='<div class="crumb"><a href="#/course/'+k+'">'+c.title+'</a> › اختبار الكورس</div><div class="bar"><i style="width:'+(n/qs.length*100)+'%"></i></div><div class="quiz big-q"><small>سؤال '+ar(n+1)+' من '+ar(qs.length)+'</small><b>'+esc(q.q)+'</b>'+q.o.map(function(o,j){return '<button class="opt" data-j="'+j+'">'+esc(o)+'</button>'}).join('')+'<div id="qr"></div></div>';
+    [].forEach.call(app.querySelectorAll('.opt'),function(b){b.onclick=function(){var j=+b.dataset.j,ok=j===q.a;[].forEach.call(app.querySelectorAll('.opt'),function(x){x.disabled=true});b.classList.add(ok?'right':'wrong');if(!ok){app.querySelectorAll('.opt')[q.a].classList.add('right');wrong.indexOf(q.i)<0&&wrong.push(q.i)}else score++;document.getElementById('qr').innerHTML='<button class="btn" id="nx">'+(n+1<qs.length?'التالي ←':'شوف النتيجة')+'</button>';document.getElementById('nx').onclick=function(){n++;draw()}}})}
+  draw()}
+function pageCards(k){var c=COURSES[k];if(!c)return;app.innerHTML='<div class="crumb"><a href="#/course/'+k+'">'+c.title+'</a> › بطاقات المراجعة</div><h1 class="t">🃏 بطاقات '+c.title+'</h1><div id="dk"></div>';deck(document.getElementById('dk'),shuf(courseCards(k)),'c'+k)}
+function pageCert(k){var c=COURSES[k];if(!c)return;var ok=doneN(k)===c.lessons.length;if(!ok){app.innerHTML='<div class="res"><p>خلّص كل دروس '+c.title+' الأول عشان تطلع الشهادة.</p><a class="btn" href="#/course/'+k+'">رجوع للكورس</a></div>';return}
+  var nm=LS('skl-name','');app.innerHTML='<div class="crumb"><a href="#/course/'+k+'">'+c.title+'</a> › شهادة</div><p><input id="nm" class="inp" placeholder="اكتب اسمك" value="'+esc(nm)+'"> <button class="btn" id="pr">🖨 اطبع / احفظ PDF</button></p><div class="cert" id="ct"></div>';
+  function r(){var v=document.getElementById('nm').value||'............';SS('skl-name',document.getElementById('nm').value);var d=new Date();document.getElementById('ct').innerHTML='<div class="cin"><small>Skill Lab</small><h2>شهادة إتمام</h2><p>تشهد المنصة بأن</p><h1>'+esc(v)+'</h1><p>أتمّ بنجاح كورس</p><h3>'+esc(c.title)+'</h3><p>'+ar(d.getDate())+'/'+ar(d.getMonth()+1)+'/'+ar(d.getFullYear())+'</p></div>'}
+  document.getElementById('nm').oninput=r;r();document.getElementById('pr').onclick=function(){window.print()}}
+function streak(){var days=LS('skl-days',[]),t=new Date().toISOString().slice(0,10);if(days.indexOf(t)<0){days.push(t);SS('skl-days',days)}var s=0,d=new Date();for(;;){var x=d.toISOString().slice(0,10);if(days.indexOf(x)>=0){s++;d.setDate(d.getDate()-1)}else break}return s}
+function enhance(){var p=location.hash.replace(/^#\/?/,'').split('/');
+  if(p[0]==='quiz')return pageQuiz(p[1]);if(p[0]==='cards')return pageCards(p[1]);if(p[0]==='cert')return pageCert(p[1]);
+  if(p[0]==='lesson'){var k=p[1],i=+p[2],c=COURSES[k],l=c&&c.lessons[i],a=document.querySelector('.article');if(!l||!a)return;
+    var h='';if(l.video)h+='<h2>🎬 فيديو الدرس</h2>'+ytEmbed({id:l.video,t:l.title});
+    h+='<h2>🃏 بطاقات المراجعة</h2><div id="dk"></div><h2>📝 ملاحظاتك</h2><textarea class="note" id="nt" placeholder="اكتب ملاحظاتك هنا (بتتحفظ على جهازك)"></textarea>';
+    var w=document.createElement('div');w.innerHTML=h;a.appendChild(w);
+    deck(document.getElementById('dk'),cardsOf(k,i),k+'-'+i+'-');
+    var nt=document.getElementById('nt');nt.value=LS('skl-note-'+k+'-'+i,'');nt.oninput=function(){SS('skl-note-'+k+'-'+i,nt.value)};
+    [].forEach.call(a.querySelectorAll('pre.f'),function(pr){var b=document.createElement('button');b.className='cp';b.textContent='نسخ';b.onclick=function(){try{navigator.clipboard.writeText(pr.textContent);b.textContent='تم ✓'}catch(e){}};pr.style.position='relative';pr.appendChild(b)})}
+  else if(p[0]==='course'){var k=p[1],c=COURSES[k];if(!c)return;var ls=app.querySelector('.lessons');if(!ls)return;var h='<div class="acts"><a class="btn alt" href="#/cards/'+k+'">🃏 بطاقات الكورس</a><a class="btn alt" href="#/quiz/'+k+'">📝 اختبار الكورس</a>'+(doneN(k)===c.lessons.length?'<a class="btn ok" href="#/cert/'+k+'">🏆 شهادتك</a>':'')+'</div>';
+    if(c.videos&&c.videos.length)h+='<h2>🎬 فيديوهات الكورس</h2><div class="vgrid">'+c.videos.map(ytEmbed).join('')+'</div>';
+    var w=document.createElement('div');w.innerHTML=h;ls.parentNode.insertBefore(w,ls)}
+  else{var g=app.querySelector('.grid');if(!g)return;var s=streak(),w=document.createElement('div');w.innerHTML='<div class="srch"><input id="sq" class="inp" placeholder="🔍 دوّر على أي درس (مثلاً: VLOOKUP أو JOIN)"><div id="sr"></div></div><div class="strk">🔥 '+ar(s)+' '+(s>1?'أيام متتالية':'يوم')+' · كمّل كل يوم عشان تحافظ على السلسلة</div>';g.parentNode.insertBefore(w,g);
+    document.getElementById('sq').oninput=function(){var q=this.value.trim().toLowerCase(),o=[];if(q.length>1)ORDER.forEach(function(k){COURSES[k].lessons.forEach(function(l,i){if((l.title+' '+l.sub+' '+l.html.replace(/<[^>]+>/g,' ')).toLowerCase().indexOf(q)>=0&&o.length<12)o.push('<a class="les" href="#/lesson/'+k+'/'+i+'"><span class="num">'+COURSES[k].icon.slice(0,3)+'</span><span><b>'+l.title+'</b><small>'+COURSES[k].title+'</small></span></a>')})});document.getElementById('sr').innerHTML=o.join('')||(q.length>1?'<p style="color:var(--mut)">مفيش نتيجة.</p>':'')}}}
+window.addEventListener('hashchange',enhance);enhance();
+})();
