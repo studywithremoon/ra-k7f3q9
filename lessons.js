@@ -337,5 +337,5 @@ html:'<h2>اختار الصيغة</h2>'+T(['الصيغة','تستخدمها لـ
 quiz:{q:'صيغة مناسبة لبوست صورة؟',o:['PNG','EXE','ZIP'],a:0}}
 ]};
 COURSES.word.time='حوالي ٣ ساعات';COURSES.ppt.time='حوالي ٣ ساعات';COURSES.canva.time='حوالي ٣ ساعات';
-COURSES.word.noaud=COURSES.ppt.noaud=COURSES.canva.noaud=1;
+
 COURSES.excel.videos=[{t:'إكسيل من الصفر: درس كامل خطوة بخطوة',id:'Pkp_G-gL17w'}];
