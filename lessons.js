@@ -2,7 +2,7 @@ function T(h,rows,rh){var s='<table class="ex">';if(h)s+='<tr>'+h.map(function(x
 function TASK(t,sol){return '<div class="box task"><b>🎯 تمرين:</b> '+t+'<details><summary>اعرض الحل</summary>'+sol+'</details></div>'}
 function TIP(t){return '<div class="box tip">💡 '+t+'</div>'}
 function WARN(t){return '<div class="box warn">⚠️ '+t+'</div>'}
-var ORDER=['excel','powerbi','sql','python','stats','word','ppt','canva','safe','freelance'];
+var ORDER=['excel','powerbi','sql','python','canva','freelance','word','ppt','safe','stats'];
 var COURSES={
 excel:{title:'Excel من الصفر',icon:'XLS',grad:'linear-gradient(135deg,#0f9d58,#19e3b1)',time:'حوالي ٣ ساعات',file:'excel-practice.xlsx',
 desc:'هتتعلم Excel خطوة خطوة بكلام بسيط وأمثلة من حياتك: جداول، معادلات، دوال، وفلترة.',
