@@ -211,3 +211,10 @@ function course(k){var c=COURSES[k];if(!c||!c.lessons.length)return;var a=app.qu
 function go(){stopT();var p=location.hash.replace(/^#\/?/,'').split('/');if(p[0]==='exam')return exam(p[1]);if(p[0]==='cert')return certGuard(p[1]);if(p[0]==='course')return setTimeout(function(){course(p[1])},120);if(!p[0]||p[0]==='home')setTimeout(home,260)}
 window.addEventListener('hashchange',function(){setTimeout(go,50)});setTimeout(go,300);
 })();
+
+/* learner features 5: atmosphere */
+(function(){
+var w=document.createElement('div');w.className='wm';w.textContent='S';document.body.appendChild(w);
+function hs(){var h=document.querySelector('.hero');if(!h||h.querySelector('.hst'))return;var L=0,C=0;ORDER.forEach(function(k){if(COURSES[k].lessons.length){C++;L+=COURSES[k].lessons.length}});var d=document.createElement('div');d.className='hst';d.innerHTML='<div><b>'+String(C).replace(/\d/g,function(x){return '٠١٢٣٤٥٦٧٨٩'[x]})+'</b><span>مادة</span></div><div><b>'+String(L).replace(/\d/g,function(x){return '٠١٢٣٤٥٦٧٨٩'[x]})+'</b><span>درس</span></div><div><b>'+String(C).replace(/\d/g,function(x){return '٠١٢٣٤٥٦٧٨٩'[x]})+'</b><span>امتحان نهائي</span></div>';h.appendChild(d)}
+window.addEventListener('hashchange',function(){setTimeout(hs,100)});setTimeout(hs,150);
+})();
