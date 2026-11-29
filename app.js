@@ -311,3 +311,5 @@ function homeCard(){var gr=document.getElementById('subj');if(!gr||document.getE
 function run(){var p=location.hash.replace(/^#\/?/,'').split('/');if(p[0]==='saved')return savedPage();if(p[0]==='me')return mePage();bmBtn();if(!p[0]||p[0]==='home')homeCard()}
 window.addEventListener('hashchange',function(){setTimeout(run,420)});setTimeout(run,700);setTimeout(run,1400);
 })();
+
+;(function(){function sh(){var f=document.getElementById('follow');if(!f||document.getElementById('shr'))return;var b=document.createElement('a');b.id='shr';b.href='#';b.textContent='📤 شارك المنصة';b.onclick=function(e){e.preventDefault();var u=location.origin+location.pathname,x={title:'Skill Lab',text:'كورسات مجانية بالعربي: Excel وتحليل البيانات وPower BI وSQL وغيرها، بامتحانات وشهادات.',url:u};if(navigator.share){navigator.share(x).catch(function(){})}else if(navigator.clipboard){navigator.clipboard.writeText(u).then(function(){b.textContent='✅ اتنسخ الرابط'})}else{prompt('انسخ الرابط',u)}};f.appendChild(b)}setTimeout(sh,900);window.addEventListener('hashchange',function(){setTimeout(sh,500)})})();
