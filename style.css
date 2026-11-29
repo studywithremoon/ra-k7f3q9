@@ -345,3 +345,5 @@ table.ex th{background:#0f4c81!important;color:#e0f2fe!important}table.ex td.rh{
 .c3v{font-size:10.5px;color:#5b7a99;margin:18px 0 4px}.c3d{font-size:10px;color:#7a93ab;margin:2px 0 0;line-height:1.7}
 @media(max-width:520px){.c3b{padding:20px 12px 16px}.c3t{font-size:20px}.c3n{font-size:27px}.c3c{font-size:19px}.c3k{font-size:8px;letter-spacing:1.2px}.c3sv{width:72px;height:72px}.c3s{flex-basis:76px!important}.c3f b{font-size:12.5px}.c3i{font-size:10.5px!important}}
 @media print{.c3{box-shadow:none}}
+.bystrip{text-align:center;font-size:12px;letter-spacing:.3px;color:#93c5fd;padding:6px 12px;border-bottom:1px solid rgba(147,197,253,.14);background:rgba(56,189,248,.05)}.bystrip b{color:#bfdbfe;font-weight:600;letter-spacing:.6px}
+@media print{.bystrip{display:none}}
