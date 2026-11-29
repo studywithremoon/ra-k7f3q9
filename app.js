@@ -276,3 +276,38 @@ function route(){var p=location.hash.replace(/^#\/?/,'').split('/');if(p[0]==='o
 function link(){if(!own()||document.getElementById('owl'))return;var h=document.querySelector('header.top');if(!h)return;var a=document.createElement('a');a.id='owl';a.className='owl';a.href='#/owner';a.textContent='📊 الإحصائيات';h.appendChild(a)}
 window.addEventListener('hashchange',route);link();route();window.addEventListener('DOMContentLoaded',function(){link();route()});
 })();
+
+;(function(){
+function g(k,d){try{var v=JSON.parse(localStorage.getItem(k));return v==null?d:v}catch(e){return d}}
+function sv(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+function ar(n){return String(n).replace(/\d/g,function(d){return '٠١٢٣٤٥٦٧٨٩'[d]})}
+function esc(t){return String(t).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function ks(){return (window.ORDER||[]).filter(function(k){return COURSES[k]&&COURSES[k].lessons.length})}
+function total(){var s=g('remoon-academy-v1',{}),n=0;ks().forEach(function(k){COURSES[k].lessons.forEach(function(l,i){if(s[k]&&s[k][i])n++})});return n}
+function courseDone(){var s=g('remoon-academy-v1',{}),n=0;ks().forEach(function(k){var c=0;COURSES[k].lessons.forEach(function(l,i){if(s[k]&&s[k][i])c++});if(c===COURSES[k].lessons.length)n++});return n}
+function weekStart(){var d=new Date();d.setHours(0,0,0,0);d.setDate(d.getDate()-((d.getDay()+1)%7));return d.getTime()}
+function wk(){var w=g('skl-wk',null),ws=weekStart(),t=total();if(!w||w.s!==ws){w={s:ws,b:t,goal:(w&&w.goal)||5};sv('skl-wk',w)}if(t<w.b){w.b=t;sv('skl-wk',w)}return {goal:w.goal,done:t-w.b}}
+function bms(){return g('skl-bm',[])}
+function streakN(){var days=g('skl-days',[]),s=0,d=new Date();for(;;){var x=d.toISOString().slice(0,10);if(days.indexOf(x)>=0){s++;d.setDate(d.getDate()-1)}else break}return s}
+function badges(){var t=total(),p=Object.keys(g('skl-pass',{})).length,w=wk(),b=bms().length,st=streakN();
+return [
+ ['🌱','أول درس',t>=1,'خلّص أول درس'],['📘','١٠ دروس',t>=10,'خلّص ١٠ دروس'],['🚀','٢٥ درس',t>=25,'خلّص ٢٥ درس'],['🏔️','٥٠ درس',t>=50,'خلّص ٥٠ درس'],
+ ['🎓','كورس كامل',courseDone()>=1,'خلّص كل دروس كورس'],['🏆','أول امتحان ناجح',p>=1,'انجح في امتحان نهائي'],['⭐','٣ امتحانات',p>=3,'انجح في ٣ امتحانات'],
+ ['🔥','٣ أيام ورا بعض',st>=3,'ادخل ٣ أيام متتالية'],['📅','٧ أيام ورا بعض',st>=7,'ادخل ٧ أيام متتالية'],['🎯','هدف الأسبوع',w.done>=w.goal,'حقق هدف الأسبوع'],['🔖','قارئ منظّم',b>=3,'احفظ ٣ دروس']]}
+function hasBm(k,i){return bms().some(function(x){return x.k===k&&x.i===i})}
+function toggleBm(k,i){var l=bms(),j=-1;l.forEach(function(x,n){if(x.k===k&&x.i===i)j=n});if(j>=0)l.splice(j,1);else l.push({k:k,i:i});sv('skl-bm',l)}
+function bmBtn(){var p=location.hash.replace(/^#\/?/,'').split('/');if(p[0]!=='lesson'||!COURSES[p[1]])return;var k=p[1],i=+p[2];var old=document.getElementById('bmb');var fs=document.getElementById('fsb');if(!fs)return;
+ if(!old){old=document.createElement('button');old.id='bmb';old.type='button';old.className='bmb';fs.appendChild(old);old.onclick=function(){toggleBm(k,i);upd()}}
+ function upd(){old.textContent=hasBm(k,i)?'🔖 محفوظ':'🔖 احفظ الدرس'}upd();old.onclick=function(){toggleBm(k,i);upd()}}
+function savedPage(){var a=document.getElementById('app'),l=bms().filter(function(x){return COURSES[x.k]&&COURSES[x.k].lessons[x.i]}),h='<div class="crumb"><a href="#/">الرئيسية</a> › المحفوظات</div><div class="res own"><h2>🔖 دروسك المحفوظة</h2>';
+ if(!l.length)h+='<p>لسه مفيش دروس محفوظة. افتح أي درس واضغط «احفظ الدرس».</p>';else l.forEach(function(x){var c=COURSES[x.k];h+='<a class="sc" href="#/lesson/'+x.k+'/'+x.i+'"><span class="sci">'+esc(c.icon.slice(0,4))+'</span><span class="sct"><b>'+esc(c.lessons[x.i].title)+'</b><small>'+esc(c.title)+' · الدرس '+ar(x.i+1)+'</small></span><span class="sca">←</span></a>'});
+ a.innerHTML=h+'</div>'}
+function mePage(){var a=document.getElementById('app'),w=wk(),b=badges(),n=b.filter(function(x){return x[2]}).length,pc=Math.min(100,Math.round(w.done/w.goal*100));
+ var h='<div class="crumb"><a href="#/">الرئيسية</a> › إنجازاتك</div><div class="res own"><h2>🎯 هدف الأسبوع</h2><div class="wkc"><b>'+ar(Math.min(w.done,w.goal))+' / '+ar(w.goal)+'</b><span>درس الأسبوع ده</span><div class="bar"><i style="width:'+pc+'%"></i></div>'+(w.done>=w.goal?'<p class="okm">🎉 حققت هدف الأسبوع!</p>':'')+'<p class="gset">غيّر الهدف: '+[3,5,10].map(function(v){return '<button type="button" class="btn alt gb" data-g="'+v+'"'+(v===w.goal?' style="outline:2px solid #38bdf8"':'')+'>'+ar(v)+' دروس</button>'}).join(' ')+'</p></div>'+
+ '<h2>🏅 شاراتك ('+ar(n)+' من '+ar(b.length)+')</h2><div class="bgs">'+b.map(function(x){return '<div class="bg'+(x[2]?' on':'')+'"><i>'+x[0]+'</i><b>'+x[1]+'</b><small>'+(x[2]?'✅ اتحققت':x[3])+'</small></div>'}).join('')+'</div><p><a class="btn alt" href="#/saved">🔖 المحفوظات ('+ar(bms().length)+')</a> <a class="btn alt" href="#/progress">📊 تقدمك</a></p></div>';
+ a.innerHTML=h;Array.prototype.forEach.call(a.querySelectorAll('.gb'),function(e){e.onclick=function(){var q=g('skl-wk',null)||{s:weekStart(),b:total()};q.goal=+e.getAttribute('data-g');sv('skl-wk',q);mePage()}})}
+function homeCard(){var gr=document.getElementById('subj');if(!gr||document.getElementById('meCard'))return;var w=wk(),b=badges().filter(function(x){return x[2]}).length,pc=Math.min(100,Math.round(w.done/w.goal*100));
+ var d=document.createElement('a');d.id='meCard';d.className='sc mecard';d.href='#/me';d.innerHTML='<span class="sci">🎯</span><span class="sct"><b>هدف الأسبوع: '+ar(Math.min(w.done,w.goal))+' من '+ar(w.goal)+' دروس</b><small>🏅 '+ar(b)+' شارات · 🔖 '+ar(bms().length)+' محفوظ</small><span class="bar"><i style="width:'+pc+'%"></i></span></span><span class="sca">←</span>';gr.parentNode.insertBefore(d,gr)}
+function run(){var p=location.hash.replace(/^#\/?/,'').split('/');if(p[0]==='saved')return savedPage();if(p[0]==='me')return mePage();bmBtn();if(!p[0]||p[0]==='home')homeCard()}
+window.addEventListener('hashchange',function(){setTimeout(run,420)});setTimeout(run,700);setTimeout(run,1400);
+})();
