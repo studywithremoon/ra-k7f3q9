@@ -129,3 +129,24 @@ function enhance(){var p=location.hash.replace(/^#\/?/,'').split('/');
     document.getElementById('sq').oninput=function(){var q=this.value.trim().toLowerCase(),o=[];if(q.length>1)ORDER.forEach(function(k){COURSES[k].lessons.forEach(function(l,i){if((l.title+' '+l.sub+' '+l.html.replace(/<[^>]+>/g,' ')).toLowerCase().indexOf(q)>=0&&o.length<12)o.push('<a class="les" href="#/lesson/'+k+'/'+i+'"><span class="num">'+COURSES[k].icon.slice(0,3)+'</span><span><b>'+l.title+'</b><small>'+COURSES[k].title+'</small></span></a>')})});document.getElementById('sr').innerHTML=o.join('')||(q.length>1?'<p style="color:var(--mut)">مفيش نتيجة.</p>':'')}}}
 window.addEventListener('hashchange',enhance);enhance();
 })();
+/* learner features 2: continue card, reading size */
+(function(){
+function g(k,d){try{var v=JSON.parse(localStorage.getItem(k));return v==null?d:v}catch(e){return d}}
+function fs(){var s=g('skl-fs',100);document.documentElement.style.setProperty('--fs',s+'%')}
+fs();
+function run(){
+  var p=location.hash.replace(/^#\/?/,'').split('/'),app=document.getElementById('app')||document.body;
+  if(p[0]==='lesson'&&COURSES[p[1]]&&COURSES[p[1]].lessons[+p[2]]){
+    try{localStorage.setItem('skl-last',JSON.stringify({k:p[1],i:+p[2]}))}catch(e){}
+    var a=document.querySelector('.article');
+    if(a&&!document.getElementById('fsb')){var b=document.createElement('div');b.id='fsb';b.className='fsb';b.innerHTML='<span>حجم الخط</span><button type="button" data-d="-10">أ-</button><button type="button" data-d="10">أ+</button>';a.parentNode.insertBefore(b,a);
+      b.onclick=function(e){var d=+(e.target.getAttribute('data-d')||0);if(!d)return;var s=Math.max(80,Math.min(150,g('skl-fs',100)+d));localStorage.setItem('skl-fs',JSON.stringify(s));fs()}}
+  }else if(!p[0]||p[0]==='home'){
+    var l=g('skl-last',null),grid=document.querySelector('.grid');
+    if(l&&COURSES[l.k]&&COURSES[l.k].lessons[l.i]&&grid&&!document.getElementById('cont')){
+      var c=COURSES[l.k],ls=c.lessons[l.i],d=document.createElement('a');d.id='cont';d.className='cont';d.href='#/lesson/'+l.k+'/'+l.i;
+      d.innerHTML='<small>كمّل من حيث وقفت</small><b>'+ls.title+'</b><span>'+c.title+'</span>';grid.parentNode.insertBefore(d,grid)}
+  }
+}
+window.addEventListener('hashchange',function(){setTimeout(run,60)});setTimeout(run,120);
+})();
