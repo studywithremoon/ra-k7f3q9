@@ -110,3 +110,12 @@ table.ex th{background:linear-gradient(180deg,#2347a8,#183a86)}
 [data-theme=light] .box.task{background:linear-gradient(135deg,#51d5c133,#99fce70d)}
 [data-theme=light] table.ex th{background:linear-gradient(180deg,#27bca7,#1b9a88)}
 [data-theme=light] .btn.ok{background:linear-gradient(135deg,#27bca7,#0c7867)}
+
+.vc{display:inline-flex;align-items:center;gap:10px;margin:0 auto 12px;padding:10px 20px;border-radius:999px;background:linear-gradient(90deg,#14306f,#0d6a7c);border:1px solid #2bb8ff55;box-shadow:0 6px 24px #2bb8ff22;color:#d8f7ff;font-weight:600}
+.vc[hidden]{display:none}
+.vc b{font-size:20px;background:linear-gradient(90deg,#2bb8ff,#19e3b1);-webkit-background-clip:text;background-clip:text;color:transparent;direction:ltr}
+.vdot{width:10px;height:10px;border-radius:50%;background:#19e3b1;box-shadow:0 0 0 0 #19e3b1aa;animation:vp 1.8s infinite}
+@keyframes vp{70%{box-shadow:0 0 0 10px #19e3b100}100%{box-shadow:0 0 0 0 #19e3b100}}
+footer{text-align:center}
+[data-theme=light] .vc{background:linear-gradient(90deg,#b2f7e9,#99fce7);border-color:#1b9a8866;color:#063b33}
+[data-theme=light] .vc b{background:linear-gradient(90deg,#077665,#1b9a88);-webkit-background-clip:text;background-clip:text;color:transparent}
