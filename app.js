@@ -5,6 +5,11 @@ function setTheme(t){document.documentElement.setAttribute('data-theme',t);try{l
 var tb=document.createElement('button');tb.className='tg';tb.id='tg';document.querySelector('.top').appendChild(tb);
 tb.onclick=function(){setTheme(document.documentElement.getAttribute('data-theme')==='light'?'dark':'light')};
 var st='dark';try{st=localStorage.getItem(TK)||'dark'}catch(e){}setTheme(st);
+var VK='skl-variant',VN={a:'🎨 أورورا',b:'🎨 زجاجي',c:'🎨 نيون'};
+function setVar(v){document.documentElement.setAttribute('data-v',v);try{localStorage.setItem(VK,v)}catch(e){}var b=document.getElementById('vg');if(b)b.textContent=VN[v]}
+var vb=document.createElement('button');vb.className='tg';vb.id='vg';document.querySelector('.top').appendChild(vb);
+vb.onclick=function(){var c=document.documentElement.getAttribute('data-v')||'a';setVar(c==='a'?'b':c==='b'?'c':'a')};
+var sv='a';try{sv=localStorage.getItem(VK)||'a'}catch(e){}var qm=location.search.match(/v=([abc])/);if(qm)sv=qm[1];setVar(sv);
 var KEY='remoon-academy-v1';
 function load(){try{return JSON.parse(localStorage.getItem(KEY))||{}}catch(e){return{}}}
 function save(s){try{localStorage.setItem(KEY,JSON.stringify(s))}catch(e){}}
