@@ -236,3 +236,11 @@ body{-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
 .fsb button{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);color:inherit;border-radius:10px;padding:5px 12px;font-family:inherit;font-size:14px;cursor:pointer}
 .cont{display:block;text-decoration:none;margin:12px 0;padding:14px 16px;border-radius:18px;background:linear-gradient(135deg,var(--p3,#7c4dff),var(--q1,#d946ef));color:#fff;box-shadow:0 10px 26px rgba(0,0,0,.25)}
 .cont small{display:block;opacity:.85}.cont b{display:block;font-size:18px;margin:2px 0}.cont span{opacity:.9;font-size:13px}
+/* learner features 3 */
+.tg,#pk,.pk{display:none!important}
+.xpc{margin:12px 0;padding:14px 16px;border-radius:18px;background:linear-gradient(135deg,rgba(124,58,237,.28),rgba(236,72,153,.2));border:1px solid rgba(167,139,250,.35)}
+.xpc .xr{display:flex;justify-content:space-between;margin-bottom:8px}.xpc small{opacity:.8;display:block;margin-top:6px}
+.xpc .acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.pr{display:block;text-decoration:none;color:inherit;padding:12px 14px;margin:8px 0;border-radius:14px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1)}
+.pr span{font-weight:700}.pr em{float:left;font-style:normal;opacity:.8}.pr .bar{margin-top:8px}
+.quiz .ok{color:#4ade80;font-weight:700}.quiz .no{color:#fb7185;font-weight:700}
