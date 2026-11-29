@@ -1,22 +1,6 @@
 (function(){
 var app=document.getElementById('app');
-var TK='remoon-academy-theme';
-function setTheme(t){document.documentElement.setAttribute('data-theme',t);try{localStorage.setItem(TK,t)}catch(e){}var b=document.getElementById('tg');if(b)b.textContent=t==='light'?'🌙 داكن':'☀️ فاتح'}
-var tb=document.createElement('button');tb.className='tg';tb.id='tg';document.querySelector('.top').appendChild(tb);
-tb.onclick=function(){setTheme(document.documentElement.getAttribute('data-theme')==='light'?'dark':'light')};
-var st='dark';try{st=localStorage.getItem(TK)||'dark'}catch(e){}setTheme(st);
-var VK='skl-variant',VN={a:'🎨 أورورا',b:'🎨 زجاجي',c:'🎨 نيون'};
-function setVar(v){document.documentElement.setAttribute('data-v',v);try{localStorage.setItem(VK,v)}catch(e){}var b=document.getElementById('vg');if(b)b.textContent=VN[v]}
-var vb=document.createElement('button');vb.className='tg';vb.id='vg';document.querySelector('.top').appendChild(vb);
-vb.onclick=function(){var c=document.documentElement.getAttribute('data-v')||'a';setVar(c==='a'?'b':c==='b'?'c':'a')};
-var sv='a';try{sv=localStorage.getItem(VK)||'a'}catch(e){}var qm=location.search.match(/v=([abc])/);if(qm)sv=qm[1];setVar(sv);
-var PK='skl-pal',PL=[['violet','بنفسجي','#7c3aed','#ec4899'],['ocean','أزرق وسماوي','#0369a1','#22d3ee'],['sunset','غروب','#ea580c','#fb7185'],['rose','وردي','#db2777','#e879f9'],['emerald','أخضر زمردي','#059669','#2dd4bf'],['gold','ذهبي','#ca8a04','#fbbf24'],['indigo','نيلي','#4338ca','#a78bfa'],['ruby','ياقوتي','#be123c','#fb7185']];
-function setPal(p){document.documentElement.setAttribute('data-p',p);try{localStorage.setItem(PK,p)}catch(e){}[].forEach.call(document.querySelectorAll('.pk button'),function(b){b.className=b.getAttribute('data-p')===p?'sel':''})}
-var pk=document.createElement('div');pk.className='pk';pk.id='pk';pk.innerHTML='<small>اختار لونك</small>'+PL.map(function(x){return '<button data-p="'+x[0]+'" title="'+x[1]+'" style="background:linear-gradient(135deg,'+x[2]+','+x[3]+')"></button>'}).join('');document.body.appendChild(pk);
-pk.onclick=function(e){var p=e.target.getAttribute&&e.target.getAttribute('data-p');if(p)setPal(p)};
-var pb=document.createElement('button');pb.className='tg';pb.textContent='🌈 لون';document.querySelector('.top').appendChild(pb);pb.onclick=function(e){e.stopPropagation();pk.classList.toggle('on')};
-document.addEventListener('click',function(e){if(!pk.contains(e.target))pk.classList.remove('on')});
-var sp='violet';try{sp=localStorage.getItem(PK)||'violet'}catch(e){}var qp=location.search.match(/p=([a-z]+)/);if(qp)sp=qp[1];setPal(sp);
+document.documentElement.setAttribute('data-theme','dark');document.documentElement.setAttribute('data-v','a');document.documentElement.setAttribute('data-p','violet');
 var KEY='remoon-academy-v1';
 function load(){try{return JSON.parse(localStorage.getItem(KEY))||{}}catch(e){return{}}}
 function save(s){try{localStorage.setItem(KEY,JSON.stringify(s))}catch(e){}}
@@ -149,4 +133,35 @@ function run(){
   }
 }
 window.addEventListener('hashchange',function(){setTimeout(run,60)});setTimeout(run,120);
+})();
+
+/* learner features 3: challenge, XP, progress */
+(function(){
+var app=document.getElementById('app');
+function g(k,d){try{var v=JSON.parse(localStorage.getItem(k));return v==null?d:v}catch(e){return d}}
+function sv(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+function ar(n){return String(n).replace(/\d/g,function(d){return '٠١٢٣٤٥٦٧٨٩'[d]})}
+function esc(t){return String(t).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function shuf(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t}return a}
+function doneN(k){var s=g('remoon-academy-v1',{}),n=0;COURSES[k].lessons.forEach(function(l,i){if(s[k]&&s[k][i])n++});return n}
+function xp(){var n=0;ORDER.forEach(function(k){n+=doneN(k)*20});return n+g('skl-cxp',0)}
+function lvl(x){return Math.floor(x/100)+1}
+function pool(){var q=[];ORDER.forEach(function(k){COURSES[k].lessons.forEach(function(l,i){if(l.quiz)q.push({q:l.quiz.q,o:l.quiz.o,a:l.quiz.a,k:k,i:i})})});return q}
+function challenge(){
+  var qs=shuf(pool()).slice(0,6).map(function(x){var o=shuf(x.o.map(function(t,j){return {t:t,r:j===x.a}}));return {q:x.q,o:o,k:x.k,i:x.i}}),n=0,sc=0;
+  function draw(){
+    if(n>=qs.length){var add=sc*10;sv('skl-cxp',g('skl-cxp',0)+add);var best=Math.max(g('skl-best',0),sc);sv('skl-best',best);
+      app.innerHTML='<div class="crumb"><a href="#/">الرئيسية</a> › التحدي</div><div class="res"><div class="big">'+ar(sc)+'/'+ar(qs.length)+'</div><p>كسبت '+ar(add)+' نقطة ⚡</p><p>أفضل نتيجة ليك: '+ar(best)+' من '+ar(qs.length)+'</p><p>'+(sc===qs.length?'ممتاز! نتيجة كاملة 🔥':sc>=4?'جامد! كمّل كده.':'جرب تاني وهتتحسن.')+'</p><p><button class="btn" id="ag">تحدي جديد</button> <a class="btn alt" href="#/progress">📊 تقدمك</a></p></div>';
+      document.getElementById('ag').onclick=challenge;return}
+    var q=qs[n];app.innerHTML='<div class="crumb"><a href="#/">الرئيسية</a> › ⚡ التحدي</div><div class="bar"><i style="width:'+(n/qs.length*100)+'%"></i></div><div class="quiz big-q"><small>سؤال '+ar(n+1)+' من '+ar(qs.length)+' · '+esc(COURSES[q.k].title)+'</small><b>'+esc(q.q)+'</b>'+q.o.map(function(o,j){return '<button class="opt" data-j="'+j+'">'+esc(o.t)+'</button>'}).join('')+'<div id="qr"></div></div>';
+    [].forEach.call(app.querySelectorAll('.opt'),function(b){b.onclick=function(){var j=+b.dataset.j,ok=q.o[j].r;[].forEach.call(app.querySelectorAll('.opt'),function(x,m){x.disabled=true;if(q.o[m].r)x.classList.add('right')});if(ok)sc++;else b.classList.add('wrong');
+      document.getElementById('qr').innerHTML=(ok?'<p class="ok">✔ صح!</p>':'<p class="no">✘ غلط. راجع <a href="#/lesson/'+q.k+'/'+q.i+'">الدرس '+ar(q.i+1)+'</a></p>')+'<button class="btn" id="nx">'+(n+1<qs.length?'التالي ←':'شوف النتيجة')+'</button>';document.getElementById('nx').onclick=function(){n++;draw()}}})}
+  draw()}
+function progress(){var x=xp(),l=lvl(x),h='<div class="crumb"><a href="#/">الرئيسية</a> › تقدمك</div><h1 class="t">📊 تقدمك</h1><div class="xpc"><div class="xr"><b>المستوى '+ar(l)+'</b><span>⚡ '+ar(x)+' نقطة</span></div><div class="bar"><i style="width:'+(x%100)+'%"></i></div><small>باقي '+ar(100-x%100)+' نقطة للمستوى الجاي</small></div>';
+  ORDER.forEach(function(k){var c=COURSES[k],t=c.lessons.length;if(!t)return;var d=doneN(k),p=Math.round(d/t*100);h+='<a class="pr" href="#/course/'+k+'"><span>'+c.title+'</span><em>'+ar(d)+'/'+ar(t)+'</em><div class="bar"><i style="width:'+p+'%"></i></div></a>'});
+  h+='<p><a class="btn" href="#/challenge">⚡ ابدأ تحدي</a></p>';app.innerHTML=h}
+function home(){var grid=document.querySelector('.grid');if(!grid||document.getElementById('xpc'))return;var x=xp(),w=document.createElement('div');w.id='xpc';w.className='xpc';
+  w.innerHTML='<div class="xr"><b>المستوى '+ar(lvl(x))+'</b><span>⚡ '+ar(x)+' نقطة</span></div><div class="bar"><i style="width:'+(x%100)+'%"></i></div><div class="acts"><a class="btn" href="#/challenge">⚡ تحدي سريع</a><a class="btn alt" href="#/progress">📊 تقدمك</a></div>';grid.parentNode.insertBefore(w,grid)}
+function go(){var p=location.hash.replace(/^#\/?/,'').split('/');if(p[0]==='challenge')return challenge();if(p[0]==='progress')return progress();if(!p[0]||p[0]==='home')setTimeout(home,200)}
+window.addEventListener('hashchange',function(){setTimeout(go,40)});setTimeout(go,250);
 })();
