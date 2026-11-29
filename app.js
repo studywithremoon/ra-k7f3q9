@@ -10,6 +10,13 @@ function setVar(v){document.documentElement.setAttribute('data-v',v);try{localSt
 var vb=document.createElement('button');vb.className='tg';vb.id='vg';document.querySelector('.top').appendChild(vb);
 vb.onclick=function(){var c=document.documentElement.getAttribute('data-v')||'a';setVar(c==='a'?'b':c==='b'?'c':'a')};
 var sv='a';try{sv=localStorage.getItem(VK)||'a'}catch(e){}var qm=location.search.match(/v=([abc])/);if(qm)sv=qm[1];setVar(sv);
+var PK='skl-pal',PL=[['violet','بنفسجي','#7c3aed','#ec4899'],['ocean','أزرق وسماوي','#0369a1','#22d3ee'],['sunset','غروب','#ea580c','#fb7185'],['rose','وردي','#db2777','#e879f9'],['emerald','أخضر زمردي','#059669','#2dd4bf'],['gold','ذهبي','#ca8a04','#fbbf24'],['indigo','نيلي','#4338ca','#a78bfa'],['ruby','ياقوتي','#be123c','#fb7185']];
+function setPal(p){document.documentElement.setAttribute('data-p',p);try{localStorage.setItem(PK,p)}catch(e){}[].forEach.call(document.querySelectorAll('.pk button'),function(b){b.className=b.getAttribute('data-p')===p?'sel':''})}
+var pk=document.createElement('div');pk.className='pk';pk.id='pk';pk.innerHTML='<small>اختار لونك</small>'+PL.map(function(x){return '<button data-p="'+x[0]+'" title="'+x[1]+'" style="background:linear-gradient(135deg,'+x[2]+','+x[3]+')"></button>'}).join('');document.body.appendChild(pk);
+pk.onclick=function(e){var p=e.target.getAttribute&&e.target.getAttribute('data-p');if(p)setPal(p)};
+var pb=document.createElement('button');pb.className='tg';pb.textContent='🌈 لون';document.querySelector('.top').appendChild(pb);pb.onclick=function(e){e.stopPropagation();pk.classList.toggle('on')};
+document.addEventListener('click',function(e){if(!pk.contains(e.target))pk.classList.remove('on')});
+var sp='violet';try{sp=localStorage.getItem(PK)||'violet'}catch(e){}var qp=location.search.match(/p=([a-z]+)/);if(qp)sp=qp[1];setPal(sp);
 var KEY='remoon-academy-v1';
 function load(){try{return JSON.parse(localStorage.getItem(KEY))||{}}catch(e){return{}}}
 function save(s){try{localStorage.setItem(KEY,JSON.stringify(s))}catch(e){}}
