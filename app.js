@@ -53,7 +53,7 @@ function lesson(k,i){var c=COURSES[k];i=+i;var l=c&&c.lessons[i];if(!l)return ho
   h+='<button class="btn ok" id="fin">'+(done(k,i)?'✓ تم الإنجاز (اضغط للإلغاء)':'تم، خلّصت الدرس')+'</button>';
   h+=(i<c.lessons.length-1?'<a class="btn" href="#/lesson/'+k+'/'+(i+1)+'">الدرس التالي ←</a>':'<a class="btn" href="#/course/'+k+'">رجوع للكورس</a>');
   h+='</div>';app.innerHTML=h;
-  var au=document.querySelector('#aud audio');var nm='aud-'+k+'-'+(i+1)+'.mp3',tryK=0;au.onerror=function(){tryK++;if(tryK>150){document.getElementById('aud').style.display='none';return}au.src=tryK+'-'+nm};document.getElementById('fin').onclick=function(){mark(k,i,!done(k,i));overall();lesson(k,i)};
+  var au=document.querySelector('#aud audio');var nm='aud-'+k+'-'+(i+1)+'.mp3',tryK=c.noaud?999:0;au.onerror=function(){tryK++;if(tryK>150){document.getElementById('aud').style.display='none';return}au.src=tryK+'-'+nm};document.getElementById('fin').onclick=function(){mark(k,i,!done(k,i));overall();lesson(k,i)};
   var q=document.getElementById('quiz');
   if(q)q.querySelectorAll('.opt').forEach(function(b){b.onclick=function(){var j=+b.dataset.j,ok=j===l.quiz.a;q.querySelectorAll('.opt').forEach(function(x){x.classList.remove('right','wrong')});b.classList.add(ok?'right':'wrong');document.getElementById('qres').innerHTML=ok?'<p>✅ إجابة صح! '+(l.quiz.e||'')+'</p>':'<p>🤔 قرّب، جرّب تاني.</p>'}})}
 function route(){var p=location.hash.replace(/^#\/?/,'').split('/');overall();window.scrollTo(0,0);
