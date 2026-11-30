@@ -1,4 +1,4 @@
-// Skill Lab scratch-to-reveal reward cards
+// Today Skill scratch-to-reveal reward cards
 window.Scratch=(function(){
 function g(k,d){try{var v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}}
 function sv(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
