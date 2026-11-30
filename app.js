@@ -81,7 +81,7 @@ function deck(el,cards,key){
     el.querySelector('#ff2').onclick=function(){know[key+idx]=1;SS('skl-know',know);idx=(idx+1)%cards.length;draw()};
     el.querySelector('#fr').onclick=function(){delete know[key+idx];SS('skl-know',know);idx=(idx+1)%cards.length;draw()}}
   draw()}
-function ytEmbed(v){return '<div class="vid"><iframe loading="lazy" src="https://www.youtube-nocookie.com/embed/'+esc(v.id)+'" title="'+esc(v.t||'فيديو')+'" allow="accelerometer;encrypted-media;picture-in-picture;fullscreen" allowfullscreen></iframe><div class="vt">'+esc(v.t||'')+' <a href="https://www.youtube.com/watch?v='+esc(v.id)+'" target="_blank" rel="noopener">افتح على يوتيوب</a></div></div>'}
+function ytEmbed(v){var st=v.steps&&v.steps.length?'<ol class="vsteps">'+v.steps.map(function(x){return '<li>'+esc(x)+'</li>'}).join('')+'</ol>':'';return '<div class="vid"><iframe loading="lazy" src="https://www.youtube-nocookie.com/embed/'+esc(v.id)+'" title="'+esc(v.t||'فيديو')+'" allow="accelerometer;encrypted-media;picture-in-picture;fullscreen" allowfullscreen></iframe><div class="vt">'+esc(v.t||'')+' <a href="https://www.youtube.com/watch?v='+esc(v.id)+'" target="_blank" rel="noopener">افتح على يوتيوب</a></div>'+st+'</div>'}
 function quizQs(k){var qs=[],cs=courseCards(k);
   COURSES[k].lessons.forEach(function(l,i){if(l.quiz)qs.push({q:l.quiz.q,o:l.quiz.o,a:l.quiz.a,i:i})});
   cs=cs.filter(function(c){return /[\u0600-\u06FF]/.test(c.b)&&c.b.length>5});var backs=cs.map(function(c){return c.b});
