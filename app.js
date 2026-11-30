@@ -313,3 +313,43 @@ window.addEventListener('hashchange',function(){setTimeout(run,420)});setTimeout
 })();
 
 ;(function(){function sh(){var f=document.getElementById('follow');if(!f||document.getElementById('shr'))return;var b=document.createElement('a');b.id='shr';b.href='#';b.textContent='📤 شارك المنصة';b.onclick=function(e){e.preventDefault();var u=location.origin+location.pathname,x={title:'Skill Lab',text:'كورسات مجانية بالعربي: Excel وتحليل البيانات وPower BI وSQL وغيرها، بامتحانات وشهادات.',url:u};if(navigator.share){navigator.share(x).catch(function(){})}else if(navigator.clipboard){navigator.clipboard.writeText(u).then(function(){b.textContent='✅ اتنسخ الرابط'})}else{prompt('انسخ الرابط',u)}};f.appendChild(b)}setTimeout(sh,900);window.addEventListener('hashchange',function(){setTimeout(sh,500)})})();
+
+;(function(){
+function g(k,d){try{var v=JSON.parse(localStorage.getItem(k));return v==null?d:v}catch(e){return d}}
+function sv(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+function ar(n){return String(n).replace(/\d/g,function(d){return '٠١٢٣٤٥٦٧٨٩'[d]})}
+function esc(t){return String(t).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function C(x){return '<pre class="cd" dir="ltr">'+esc(x)+'</pre>'}
+var P={
+data:{intro:'تمارين تطبيقية على الأرقام. حلّها بالورقة والقلم الأول وبعدين افتح الحل.',ex:[
+['المتوسط والوسيط والمنوال','مبيعات خمس أيام: 120، 150، 180، 150، 400. احسب المتوسط والوسيط والمنوال، وقول أنهي أنسب للقيمة المعتادة.','رتّب الأرقام الأول.','<p>المجموع ١٠٠٠ ÷ ٥ = المتوسط <b>٢٠٠</b>.</p><p>بعد الترتيب (١٢٠، ١٥٠، ١٥٠، ١٨٠، ٤٠٠) الوسيط <b>١٥٠</b>، والمنوال <b>١٥٠</b>.</p><p>الأنسب هنا الوسيط، لأن ٤٠٠ قيمة كبيرة رفعت المتوسط.</p>'],
+['معدل التحويل','موقع جاله ٨٠٠٠ زائر واشترى منه ٢٤٠. احسب معدل التحويل. لو الزوار بقوا ١٠٠٠٠ والمعدل ثابت، كام مشتري متوقع؟','المعدل = المشترين ÷ الزوار × ١٠٠.','<p>٢٤٠ ÷ ٨٠٠٠ × ١٠٠ = <b>٣٪</b>.</p><p>٣٪ من ١٠٠٠٠ = <b>٣٠٠</b> مشتري.</p>'],
+['متوسط قيمة الطلب والهامش','الإيراد ٩٠٠٠ من ٤٥ طلب، والتكلفة ٦٣٠٠. احسب متوسط قيمة الطلب وهامش الربح.','هامش الربح = (الإيراد − التكلفة) ÷ الإيراد.','<p>متوسط الطلب = ٩٠٠٠ ÷ ٤٥ = <b>٢٠٠</b>.</p><p>الهامش = (٩٠٠٠ − ٦٣٠٠) ÷ ٩٠٠٠ = <b>٣٠٪</b>.</p>'],
+['نمو ثم نزول','المبيعات: يناير ٥٠٠، فبراير ٦٢٥، مارس ٥٠٠. احسب نسبة التغيير في فبراير وفي مارس. هل النمو والنزول متساويين؟','كل نسبة بتتحسب على القيمة القديمة بتاعتها.','<p>فبراير: (٦٢٥ − ٥٠٠) ÷ ٥٠٠ = <b>+٢٥٪</b>.</p><p>مارس: (٥٠٠ − ٦٢٥) ÷ ٦٢٥ = <b>−٢٠٪</b>.</p><p>مش متساويين لأن الأساس اتغيّر، وبرضه رجعنا لـ٥٠٠.</p>'],
+['خطة تنضيف','عمود المدينة فيه: «القاهرة»، «قاهره»، «Cairo»، «القاهرة » (بمسافة زيادة). وعمود السن فيه ٢٠٠ وخلايا فاضية. اكتب خطوات التنضيف.','فكّر: توحيد، مسافات، قيم غريبة، قيم ناقصة، وتوثيق.','<ol><li>اشتغل على نسخة من الملف.</li><li>شيل المسافات الزيادة.</li><li>وحّد كل أشكال المدينة على «القاهرة».</li><li>راجع مصدر السن ٢٠٠. غالباً خطأ إدخال، يتصلّح أو يتحوّل لخلية ناقصة.</li><li>الخلايا الفاضية: قرّر تحذف أو تعوّض أو تسيبها، وسجّل قرارك.</li><li>سجّل كل خطوة وراجع عدد الصفوف.</li></ol>'],
+['ارتباط وسبب','الارتباط بين ساعات المذاكرة والدرجة طلع ٠٫٨. إيه معنى الرقم؟ هل ينفع نقول إن المذاكرة هي السبب الوحيد في الدرجة؟','الرقم قريب من ١ ولا من ٠؟','<p>٠٫٨ ارتباط <b>موجب وقوي</b>: كل ما الساعات زادت الدرجات بتميل تزيد.</p><p>لكن ده مش دليل على سبب وحيد. ممكن عوامل تانية (مستوى الطالب، النوم، جودة المذاكرة). لإثبات السبب محتاجين تجربة مصممة صح.</p>'],
+['اختيار الشارت','اختار شارت لكل حالة: (أ) مبيعات ٢٤ شهر. (ب) مقارنة مبيعات ٥ فروع. (ج) علاقة بين سعر المنتج وعدد المبيعات.','المقارنة، الزمن، العلاقة.','<p>(أ) <b>خط</b> لأنه زمن. (ب) <b>أعمدة</b> لأنها مقارنة بين فئات. (ج) <b>نقاط (Scatter)</b> لأنها علاقة بين رقمين.</p>']]},
+sql:{intro:'التمارين دي على جدول طلبات: orders(id, customer, city, amount, order_date). اكتب الاستعلام قبل ما تفتح الحل.',ex:[
+['فلترة','هات اسم العميل والمبلغ لكل الطلبات اللي مبلغها أكبر من 500.','WHERE بعد FROM.',C('SELECT customer, amount\nFROM orders\nWHERE amount > 500;')],
+['العدّ','كام طلب موجود في الجدول؟','COUNT(*).',C('SELECT COUNT(*) AS total_orders\nFROM orders;')],
+['تجميع','مجموع المبيعات لكل مدينة.','GROUP BY على العمود اللي بتجمّع عليه.',C('SELECT city, SUM(amount) AS total\nFROM orders\nGROUP BY city;')],
+['أعلى ٣','أعلى ٣ طلبات من حيث المبلغ.','رتّب تنازلياً وحدّد العدد.',C('SELECT *\nFROM orders\nORDER BY amount DESC\nLIMIT 3;')],
+['شرط على المجاميع','المدن اللي مجموع مبيعاتها أكبر من 10000.','شرط على مجموع يتكتب بـ HAVING مش WHERE.',C('SELECT city, SUM(amount) AS total\nFROM orders\nGROUP BY city\nHAVING SUM(amount) > 10000;')],
+['ربط جدولين','عندك customers(id, name) وorders(id, customer_id, amount). هات اسم كل عميل ومجموع مشترياته.','JOIN على customer_id = id ثم GROUP BY.',C('SELECT c.name, SUM(o.amount) AS total\nFROM customers c\nJOIN orders o ON o.customer_id = c.id\nGROUP BY c.name;')+'<p>ملاحظة: JOIN العادي بيرجّع العملاء اللي عندهم طلبات بس. لو عايز كل العملاء استخدم LEFT JOIN.</p>']]},
+python:{intro:'اكتب الكود بنفسك في أي محرر بايثون (أو على جهازك) وبعدين قارن بالحل.',ex:[
+['متغيرات وطباعة','سعر المنتج 250 والكمية 3. احسب الإجمالي واطبعه.','اضرب المتغيرين.',C('price = 250\nqty = 3\ntotal = price * qty\nprint(total)  # 750')],
+['متوسط قايمة','احسب متوسط القايمة [4, 8, 15, 16, 23, 42].','sum وlen.',C('nums = [4, 8, 15, 16, 23, 42]\navg = sum(nums) / len(nums)\nprint(avg)  # 18.0')],
+['حلقة وشرط','اطبع الأرقام الزوجية من 1 لـ10.','باقي القسمة على ٢ يساوي صفر.',C('for n in range(1, 11):\n    if n % 2 == 0:\n        print(n)\n# 2 4 6 8 10')],
+['دالة','اكتب دالة grade بتاخد درجة وترجّع "ناجح" لو ٥٠ أو أكتر، وغير كده "راسب".','def وreturn وif.',C('def grade(score):\n    if score >= 50:\n        return "ناجح"\n    return "راسب"\n\nprint(grade(72))  # ناجح\nprint(grade(30))  # راسب')],
+['عدّ بالقاموس','عُد تكرار كل كلمة في القايمة ["a", "b", "a", "c", "a"].','قاموس فاضي وأضف 1 لكل كلمة.',C('words = ["a", "b", "a", "c", "a"]\ncount = {}\nfor w in words:\n    count[w] = count.get(w, 0) + 1\nprint(count)  # {\'a\': 3, \'b\': 1, \'c\': 1}')],
+['تحليل بسيط بـ pandas','عندك جدول df فيه الأعمدة city وprice وqty. أضف عمود total وجمّعه حسب المدينة. (لو عندك مكتبة pandas)','العمود الجديد = price * qty ثم groupby.',C('import pandas as pd\n\ndf["total"] = df["price"] * df["qty"]\nprint(df.groupby("city")["total"].sum())')]]}
+};
+function pagePr(k){var a=document.getElementById('app'),c=COURSES[k],p=P[k];if(!c||!p)return;var dn=g('skl-pr',{}),d=dn[k]||{};
+ var h='<div class="crumb"><a href="#/course/'+k+'">'+esc(c.title)+'</a> › تمارين</div><div class="res own prx"><h2>🧪 تمارين تطبيقية: '+esc(c.title)+'</h2><p class="vnote">'+p.intro+'</p>';
+ p.ex.forEach(function(e,i){h+='<div class="box task prq"><b>تمرين '+ar(i+1)+': '+e[0]+'</b><p>'+e[1]+'</p><details><summary>💡 تلميح</summary><p>'+e[2]+'</p></details><details><summary>✅ الحل</summary>'+e[3]+'</details><label class="prd"><input type="checkbox" data-i="'+i+'"'+(d[i]?' checked':'')+'> حليته</label></div>'});
+ var n=p.ex.filter(function(e,i){return d[i]}).length;a.innerHTML=h+'<p id="prn">أنجزت '+ar(n)+' من '+ar(p.ex.length)+'</p><p><a class="btn alt" href="#/course/'+k+'">رجوع للكورس</a></p></div>';
+ Array.prototype.forEach.call(a.querySelectorAll('input[type=checkbox]'),function(b){b.onchange=function(){var z=g('skl-pr',{});z[k]=z[k]||{};z[k][b.getAttribute('data-i')]=b.checked?1:0;sv('skl-pr',z);var m=0;p.ex.forEach(function(e,i){if(z[k][i])m++});document.getElementById('prn').textContent='أنجزت '+ar(m)+' من '+ar(p.ex.length)}})}
+function btn(){var p=location.hash.replace(/^#\/?/,'').split('/');if(p[0]!=='course'||!P[p[1]])return;var a=document.querySelector('.acts');if(!a||document.getElementById('prb'))return;var e=document.createElement('a');e.id='prb';e.className='btn alt';e.href='#/practice/'+p[1];e.textContent='🧪 تمارين تطبيقية';a.appendChild(e)}
+function run(){var p=location.hash.replace(/^#\/?/,'').split('/');if(p[0]==='practice')return pagePr(p[1]);btn()}
+window.addEventListener('hashchange',function(){setTimeout(run,520)});setTimeout(run,800);setTimeout(run,1500);
+})();
