@@ -359,3 +359,5 @@ table.ex th{background:#0f4c81!important;color:#e0f2fe!important}table.ex td.rh{
 .wyl summary{cursor:pointer;font-weight:bold}
 .wyl ul{margin:10px 0 0;padding-inline-start:22px}
 .wyl li{margin:4px 0}
+footer a{color:inherit}
+.fcred{margin-top:6px}
