@@ -42,7 +42,7 @@ excel:{noaud:true,title:'Excel من الصفر',icon:'XLS',grad:'linear-gradient
  ]},
 powerbi:{noaud:true,title:'Power BI',icon:'BI',grad:'linear-gradient(135deg,#ffb100,#ff7a00)',desc:'لوحات تحليل بيانات تفاعلية بالصور والرسوم.',lessons:[]},
 sql:{noaud:true,title:'SQL للبيانات',icon:'SQL',grad:'linear-gradient(135deg,#2bb8ff,#3a5bff)',desc:'اسأل قواعد البيانات أسئلة وخد الإجابة.',lessons:[]},
-python:{title:'Python لتحليل البيانات',icon:'PY',grad:'linear-gradient(135deg,#ffd43b,#3776ab)',desc:'برمجة بسيطة تحلل بيانات أكتر من Excel.',lessons:[]},
+python:{noaud:true,title:'Python لتحليل البيانات',icon:'PY',grad:'linear-gradient(135deg,#ffd43b,#3776ab)',desc:'برمجة بسيطة تحلل بيانات أكتر من Excel.',lessons:[]},
 stats:{title:'الإحصاء المبسّط',icon:'STAT',grad:'linear-gradient(135deg,#ff4fd8,#ff9a3d)',desc:'متوسط، وسيط، وفهم الأرقام صح.',lessons:[]},
 freelance:{title:'العمل الحر',icon:'FREE',grad:'linear-gradient(135deg,#19e3b1,#2bb8ff)',desc:'ازاي تبدأ تشتغل أونلاين وتاخد أول عميل.',lessons:[]}
 };
@@ -156,41 +156,7 @@ html:'<h2>السؤال اللي هنحله مع بعض</h2><p>إيه أعلى 3 
 quiz:{q:'ترتيب الجملة الصحيح؟',o:['SELECT ثم FROM ثم WHERE ثم GROUP BY ثم HAVING ثم ORDER BY ثم LIMIT','ORDER BY ثم SELECT ثم FROM','WHERE ثم FROM ثم SELECT'],a:0,e:'الترتيب الثابت: SELECT ← FROM ← WHERE ← GROUP BY ← HAVING ← ORDER BY ← LIMIT.'}}
 ];
 COURSES.sql.time='حوالي ٤ ساعات';
-COURSES.python.lessons=[
-{title:'إيه هو Python وإزاي تبدأ مجاناً',sub:'من غير تثبيت',
-say:'بايثون لغة برمجة سهلة، وأغلب محللي البيانات بيستخدموها. تقدر تبدأ من غير ما تثبّت حاجة، عن طريق Google Colab، وهو مجاني ويشتغل في المتصفح. تفتح دفتر جديد، وتكتب الكود في خانة، وتضغط تشغيل، والنتيجة تظهر تحتها على طول.',
-html:'<h2>ليه Python؟</h2><ul><li>سهلة القراءة، قريبة من الإنجليزي.</li><li>بتشتغل على ملايين الصفوف، وExcel بيقف قبلها.</li><li>مجانية بالكامل.</li></ul><h2>ابدأ في دقيقة</h2><ol><li>افتح <b>Google Colab</b> بحساب جوجل.</li><li>اضغط New Notebook.</li><li>اكتب الكود في الخانة واضغط زر التشغيل.</li></ol><pre class="f">print("أهلاً بايثون")</pre>'+TIP('كل خانة في Colab اسمها Cell. تقدر تشغّلها لوحدها.')+TASK('اكتب كود يطبع اسمك.','<pre class="f">print("اسمك")</pre>'),
-quiz:{q:'أسهل طريقة مجانية تبدأ بيها؟',o:['Google Colab','شراء برنامج','تحميل ملف ضخم'],a:0}},
-{title:'المتغيرات وأنواع البيانات',sub:'الصندوق اللي بنحط فيه القيمة',
-say:'المتغير زي صندوق عليه اسم، بنحط جواه قيمة. بتكتب الاسم وعلامة يساوي وبعدين القيمة. القيمة ممكن تكون رقم صحيح، أو رقم عشري، أو نص بين علامتي تنصيص. دالة print بتعرض لك القيمة. وتقدر تغيّر القيمة في أي وقت.',
-html:'<h2>المتغير</h2><pre class="f">age = 20\nprice = 12.5\nname = "سارة"\nprint(name, age)</pre><h2>الأنواع</h2>'+T(['النوع','مثال'],[['int (صحيح)','20'],['float (عشري)','12.5'],['str (نص)','"سارة"'],['bool (صح/غلط)','True']])+'<h2>حساب</h2><pre class="f">total = price * 4\nprint(total)</pre>'+WARN('Python بتفرّق بين الحروف الكبيرة والصغيرة: Age غير age.')+TASK('خزّن سعر 50 وكمية 3 واطبع الإجمالي.','<pre class="f">price = 50\nqty = 3\nprint(price * qty)</pre><p>الناتج 150.</p>'),
-quiz:{q:'النص لازم يكون؟',o:['بين تنصيص','من غير تنصيص','أرقام بس'],a:0}},
-{title:'القوائم (Lists)',sub:'مجموعة قيم في متغير واحد',
-say:'القائمة بتخزن أكتر من قيمة في متغير واحد. بنكتبها بين أقواس مربعة، والقيم بينها فاصلة. الترقيم بيبدأ من صفر مش من واحد. يعني أول عنصر رقمه صفر. تقدر تضيف بدالة append، وتعرف الطول بدالة len، وتجمع الأرقام بدالة sum.',
-html:'<h2>إنشاء قائمة</h2><pre class="f">sales = [100, 250, 80, 300]\nprint(sales[0])   # 100\nprint(sales[-1])  # 300</pre><h2>أوامر مفيدة</h2>'+T(['الأمر','بيعمل'],[['len(sales)','عدد العناصر'],['sum(sales)','المجموع'],['max(sales)','الأكبر'],['sales.append(50)','يضيف عنصر']])+WARN('العدّ بيبدأ من 0. أول عنصر هو sales[0].')+TASK('اعمل قائمة بدرجاتك واحسب المتوسط.','<pre class="f">g = [80, 90, 70]\nprint(sum(g) / len(g))</pre><p>الناتج 80.</p>'),
-quiz:{q:'أول عنصر في القائمة رقمه؟',o:['0','1','-1'],a:0}},
-{title:'الشروط والتكرار',sub:'if و for',
-say:'الشرط بيخلي الكود يختار. بتكتب if وبعدها الشرط ونقطتين، والسطر اللي بعده بيتحرك مسافة لجوه. وللتكرار نستخدم for. بتمشي على كل عنصر في القائمة وتعمل له نفس الحاجة. مع بعض، تقدر تفحص آلاف القيم بكود قصير.',
-html:'<h2>if / else</h2><pre class="f">score = 65\nif score &gt;= 50:\n    print("ناجح")\nelse:\n    print("راسب")</pre><h2>for</h2><pre class="f">for s in [100, 250, 80]:\n    print(s * 2)</pre>'+WARN('المسافة قبل السطر (Indentation) مهمة جداً في Python. استخدم 4 مسافات.')+TASK('اطبع "كتير" لكل رقم في القائمة أكبر من 100.','<pre class="f">for s in [100, 250, 80]:\n    if s &gt; 100:\n        print("كتير")</pre>'),
-quiz:{q:'الكلمة اللي بتكرر على عناصر القائمة؟',o:['for','if','def'],a:0}},
-{title:'الدوال (Functions)',sub:'اكتب مرة واستخدم كتير',
-say:'الدالة هي كود بنكتبه مرة، وبنناديه كل ما نحتاجه. بنبدأها بكلمة def واسم الدالة وأقواس. جوه الأقواس بنحط المدخلات. وبكلمة return بنرجّع النتيجة. مثلاً دالة بتحسب الضريبة. تكتبها مرة، وتستخدمها على كل المنتجات.',
-html:'<h2>الشكل</h2><pre class="f">def with_tax(price):\n    return price * 1.14\n\nprint(with_tax(100))  # 114</pre><ul><li><code>def</code> تعريف الدالة.</li><li><code>price</code> المدخل.</li><li><code>return</code> بيرجّع الناتج.</li></ul>'+TIP('لو لقيت نفسك بتكرر نفس الكود، حطه في دالة.')+TASK('اكتب دالة تحسب مساحة المستطيل.','<pre class="f">def area(w, h):\n    return w * h</pre>'),
-quiz:{q:'الكلمة اللي بتعرّف دالة؟',o:['def','func','make'],a:0}},
-{title:'قراءة ملف Excel بـ pandas',sub:'مكتبة تحليل البيانات',
-say:'مكتبة pandas هي أقوى أداة لتحليل البيانات في بايثون. بتقرأ ملف إكسل أو CSV وتحوله لجدول اسمه DataFrame. بتستورد المكتبة، وتنادي read underscore excel أو read underscore csv. وبعدين head بتعرض لك أول خمس صفوف. وبكده بياناتك بقت جاهزة.',
-html:'<h2>الاستيراد والقراءة</h2><pre class="f">import pandas as pd\n\ndf = pd.read_csv("sales.csv")\ndf.head()</pre><h2>أوامر أساسية</h2>'+T(['الأمر','بيعمل'],[['df.head()','أول 5 صفوف'],['df.shape','عدد الصفوف والأعمدة'],['df.info()','أنواع الأعمدة'],['df.describe()','ملخص إحصائي']])+TIP('في Colab اضغط أيقونة الملفات على الشمال وارفع ملفك. و pandas موجودة جاهزة.')+TASK('اقرأ ملف CSV واعرف عدد صفوفه.','<pre class="f">df = pd.read_csv("file.csv")\nprint(df.shape[0])</pre>'),
-quiz:{q:'الجدول في pandas اسمه؟',o:['DataFrame','Sheet','Table2'],a:0}},
-{title:'تنضيف وتحليل البيانات',sub:'فلتر وجمّع بـ pandas',
-say:'بعد القراءة ننضّف ونحلل. نحذف القيم الفاضية بدالة dropna. نفلتر الصفوف بشرط داخل أقواس مربعة. ونجمّع بدالة groupby زي SQL وزي الـ Pivot Table. مثلاً إجمالي المبيعات لكل مدينة في سطر واحد. نفس أفكار Excel، بس أسرع وأقوى.',
-html:'<h2>تنضيف</h2><pre class="f">df = df.dropna()\ndf = df.drop_duplicates()</pre><h2>فلتر</h2><pre class="f">big = df[df["price"] &gt; 100]</pre><h2>تجميع</h2><pre class="f">df.groupby("city")["price"].sum()</pre>'+TIP('groupby هي نفس GROUP BY في SQL ونفس Pivot Table في Excel.')+TASK('هات متوسط السعر لكل مدينة.','<pre class="f">df.groupby("city")["price"].mean()</pre>'),
-quiz:{q:'الدالة اللي بتجمّع حسب عمود؟',o:['groupby','merge','plot'],a:0}},
-{title:'الرسم البياني والمشروع',sub:'matplotlib',
-say:'آخر خطوة نرسم النتيجة. بنستخدم مكتبة matplotlib. بنحسب التجميع، وبعدين ننادي دالة plot ونحدد نوع الرسم، مثلاً bar للأعمدة. وبنضيف عنوان. كده عندك تحليل كامل من الملف للرسمة. صوّر الدفتر وحطه في معرض أعمالك على GitHub.',
-html:'<h2>رسم عمودي</h2><pre class="f">import matplotlib.pyplot as plt\n\ntotals = df.groupby("city")["price"].sum()\ntotals.plot(kind="bar")\nplt.title("المبيعات لكل مدينة")\nplt.show()</pre><h2>مشروع صغير</h2><ol><li>حمّل ملف بيانات مجاني من Kaggle.</li><li>نضّفه.</li><li>جاوب على 3 أسئلة بالتجميع.</li><li>ارسم أهم نتيجة.</li></ol>'+TIP('احفظ الدفتر وارفعه على GitHub مجاناً. ده أقوى دليل على مهارتك.')+TASK('ارسم خطي للمبيعات حسب الشهر.','<pre class="f">df.groupby("month")["price"].sum().plot(kind="line")</pre>'),
-quiz:{q:'مكتبة الرسم؟',o:['matplotlib','pandas','sqlite'],a:0}}
-];
-COURSES.python.time='حوالي ٥ ساعات';
+// Python lessons live in lessons-python.js (loaded right after this file)
 COURSES.stats.lessons=[
 {title:'إيه هي الإحصاء؟',sub:'وليه محتاجها',
 say:'الإحصاء هي علم فهم الأرقام واتخاذ قرار منها. بدل ما تخمّن، بتقيس. فيه نوعين: وصفي بيلخص بيانات موجودة، واستدلالي بيستنتج عن مجموعة كبيرة من عينة صغيرة. كل محلل بيانات محتاج الاتنين، وهتشوفهم في حياتك كل يوم.',
