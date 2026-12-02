@@ -1,6 +1,24 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://studywithremoon.github.io/ra-k7f3q9/</loc><lastmod>2026-12-02</lastmod><changefreq>weekly</changefreq></url>
-  <url><loc>https://studywithremoon.github.io/ra-k7f3q9/en/</loc><lastmod>2026-12-02</lastmod><changefreq>weekly</changefreq></url>
-  <url><loc>https://studywithremoon.github.io/ra-k7f3q9/en/excel/</loc><lastmod>2026-12-02</lastmod><changefreq>weekly</changefreq></url>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url>
+    <loc>https://studywithremoon.github.io/ra-k7f3q9/</loc>
+    <lastmod>2026-12-02</lastmod>
+    <changefreq>weekly</changefreq>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://studywithremoon.github.io/ra-k7f3q9/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://studywithremoon.github.io/ra-k7f3q9/en/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://studywithremoon.github.io/ra-k7f3q9/"/>
+  </url>
+  <url>
+    <loc>https://studywithremoon.github.io/ra-k7f3q9/en/</loc>
+    <lastmod>2026-12-02</lastmod>
+    <changefreq>weekly</changefreq>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://studywithremoon.github.io/ra-k7f3q9/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://studywithremoon.github.io/ra-k7f3q9/en/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://studywithremoon.github.io/ra-k7f3q9/"/>
+  </url>
+  <url>
+    <loc>https://studywithremoon.github.io/ra-k7f3q9/en/excel/</loc>
+    <lastmod>2026-12-02</lastmod>
+    <changefreq>weekly</changefreq>
+  </url>
 </urlset>
