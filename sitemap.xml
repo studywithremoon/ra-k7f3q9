@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:video="http://www.google.com/schemas/sitemap-video/1.1" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://studywithremoon.github.io/ra-k7f3q9/</loc>
     <lastmod>2026-12-02</lastmod>
@@ -46,4 +46,55 @@
     <lastmod>2026-12-03</lastmod>
     <changefreq>weekly</changefreq>
   </url>
+  <url>
+    <loc>https://studywithremoon.github.io/ra-k7f3q9/video-freelance.html</loc>
+    <lastmod>2026-12-03</lastmod>
+    <changefreq>monthly</changefreq>
+    <video:video>
+      <video:thumbnail_loc>https://i.ytimg.com/vi/mBTiYRssPVk/maxresdefault.jpg</video:thumbnail_loc>
+      <video:title>تعلّم العمل الحر من الصفر خطوة بخطوة</video:title>
+      <video:description>كورس العمل الحر كامل بشرح مبسط: اختيار التخصص، معرض الأعمال، البروفايل، كتابة العرض، التسعير، الاتفاق والتسليم، وخطة أول 30 يوم.</video:description>
+      <video:player_loc>https://studywithremoon.github.io/ra-k7f3q9/video-freelance.html</video:player_loc>
+      <video:content_loc>https://youtu.be/mBTiYRssPVk</video:content_loc>
+      <video:duration>406</video:duration>
+      <video:publication_date>2026-12-03T04:00:00+02:00</video:publication_date>
+      <video:family_friendly>yes</video:family_friendly>
+      <video:live>no</video:live>
+    </video:video>
+  </url>
+
+  <url>
+    <loc>https://studywithremoon.github.io/ra-k7f3q9/video-sqlpro.html</loc>
+    <lastmod>2026-12-03</lastmod>
+    <changefreq>monthly</changefreq>
+    <video:video>
+      <video:thumbnail_loc>https://i.ytimg.com/vi/KxwFrtV4MwE/maxresdefault.jpg</video:thumbnail_loc>
+      <video:title>SQL المتقدم للتحليل: من التجميع لدوال النوافذ</video:title>
+      <video:description>مسار SQL للتحليل من المستوى المتقدم: التجميع على أكتر من عمود، فلترة الصفوف والمجاميع، الدمج من غير تضخيم الأرقام، CTE، ودوال النوافذ.</video:description>
+      <video:player_loc>https://studywithremoon.github.io/ra-k7f3q9/video-sqlpro.html</video:player_loc>
+      <video:content_loc>https://youtu.be/KxwFrtV4MwE</video:content_loc>
+      <video:duration>298</video:duration>
+      <video:publication_date>2026-12-03T04:00:00+02:00</video:publication_date>
+      <video:family_friendly>yes</video:family_friendly>
+      <video:live>no</video:live>
+    </video:video>
+  </url>
+
+  <url>
+    <loc>https://studywithremoon.github.io/ra-k7f3q9/video-data.html</loc>
+    <lastmod>2026-12-03</lastmod>
+    <changefreq>monthly</changefreq>
+    <video:video>
+      <video:thumbnail_loc>https://i.ytimg.com/vi/VdGvdebVPpE/maxresdefault.jpg</video:thumbnail_loc>
+      <video:title>تحليل البيانات من الصفر: من التنضيف للقرار</video:title>
+      <video:description>تعلّم تحليل البيانات من الصفر: أنواع البيانات، التنضيف، التحليل الوصفي، المقاييس والنسب، الرسومات، ومن التحليل للقرار بمشروع كامل.</video:description>
+      <video:player_loc>https://studywithremoon.github.io/ra-k7f3q9/video-data.html</video:player_loc>
+      <video:content_loc>https://youtu.be/VdGvdebVPpE</video:content_loc>
+      <video:duration>286</video:duration>
+      <video:publication_date>2026-12-03T04:00:00+02:00</video:publication_date>
+      <video:family_friendly>yes</video:family_friendly>
+      <video:live>no</video:live>
+    </video:video>
+  </url>
 </urlset>
+
